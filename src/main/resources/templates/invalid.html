@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내일 어때용? · 올바르지 않은 링크</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap">
+    <link rel="stylesheet" href="../static/css/site.css" th:href="@{/css/site.css}">
+    <link rel="stylesheet" href="../static/css/recipient.css" th:href="@{/css/recipient.css}">
+</head>
+<body>
+<header class="brand">
+    <a class="brand__name" href="/" th:href="@{/}">내일 어때용?</a>
+</header>
+
+<main class="card">
+    <section class="stage stage--black">
+        <p class="bubble">어라? 뭔가 이상해용</p>
+        <img class="stage__dragon" src="../static/images/dragons/black.png"
+             th:src="@{/images/dragons/black.png}"
+             alt="고개를 갸웃하는 검은 용" width="387" height="601">
+    </section>
+
+    <section class="report">
+        <h1 class="report__title">오류가 발생했어요</h1>
+        <p class="report__text">주소가 중간에 잘렸을 수 있어요. 보낸 사람에게 링크를 다시 받아 보세요.</p>
+    </section>
+</main>
+
+<div class="actions">
+    <a class="button button--link" href="/" th:href="@{/}">새 링크 만들기</a>
+</div>
+</body>
+</html>
