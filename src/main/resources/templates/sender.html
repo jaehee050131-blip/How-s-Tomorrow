@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내일 어때용? · 링크 만들기</title>
+    <!-- Jua (SIL OFL, Woowahan Brothers) for the title and buttons. The page still works with the fallback font. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap">
+    <link rel="stylesheet" href="../static/css/site.css" th:href="@{/css/site.css}">
+</head>
+<body>
+<!-- Plain href/src/value next to the th: ones let Live Server preview this file; Spring uses the th: versions. -->
+<header class="hero">
+    <h1 class="hero__title">내일 어때용?</h1>
+    <p class="hero__sub">How's Tomorrow?</p>
+
+    <!-- The four dragon brothers: sunny, cloudy, rainy, snowy (image names from issue #21). -->
+    <div class="brothers" role="img" aria-label="맑음, 흐림, 비, 눈 날씨를 맡은 용 4형제">
+        <img src="../static/images/dragons/sunny.png" th:src="@{/images/dragons/sunny.png}" alt="" width="387" height="601">
+        <img src="../static/images/dragons/cloudy.png" th:src="@{/images/dragons/cloudy.png}" alt="" width="387" height="601">
+        <img src="../static/images/dragons/rainy.png" th:src="@{/images/dragons/rainy.png}" alt="" width="387" height="601">
+        <img src="../static/images/dragons/snowy.png" th:src="@{/images/dragons/snowy.png}" alt="" width="387" height="601">
+    </div>
+</header>
+
+<main class="panel">
+    <p class="panel__intro">소중한 사람에게 내일 날씨에 담긴 마음을 링크 하나로 보내요.</p>
+
+    <form th:action="@{/}" method="post" class="form">
+        <label for="city" class="form__label">어느 도시의 내일 날씨를 보낼까용?</label>
+        <select id="city" name="city" class="form__select" required>
+            <option value="" th:selected="${selectedCity == null or selectedCity == ''}" disabled>도시를 고르세요</option>
+            <option th:each="c : ${cities}"
+                    th:value="${c.code}"
+                    th:text="${c.koreanName}"
+                    th:selected="${c.code == selectedCity}"
+                    value="seoul">서울</option>
+            <!-- Live Server preview only: Spring builds the list from City, so th:remove drops these. -->
+            <option value="busan" th:remove="all">부산</option>
+            <option value="daegu" th:remove="all">대구</option>
+            <option value="incheon" th:remove="all">인천</option>
+            <option value="gwangju" th:remove="all">광주</option>
+            <option value="daejeon" th:remove="all">대전</option>
+            <option value="ulsan" th:remove="all">울산</option>
+        </select>
+
+        <p th:if="${error}" th:text="${error}" class="form__error" role="alert">도시를 먼저 골라 주세요.</p>
+
+        <button type="submit" class="button">링크 만들기</button>
+    </form>
+
+    <!-- The block takes the color of the dragon who will deliver this link. -->
+    <section th:if="${link}" class="result result--rainy" th:class="${'result result--' + dragon}" aria-labelledby="result-title">
+        <div class="result__head">
+            <img class="result__dragon" src="../static/images/dragons/rainy.png" th:src="@{/images/dragons/{code}.png(code=${dragon})}"
+                 alt="받는 사람에게 날씨를 알려줄 용" width="387" height="601">
+            <div>
+                <h2 id="result-title" class="result__title">링크가 만들어졌어요</h2>
+                <p class="result__hint">받는 사람이 열면 용이 내일 날씨를 알려줘요.</p>
+            </div>
+        </div>
+        <div class="result__row">
+            <input id="link" type="text" class="result__link" readonly
+                   value="http://localhost:8080/view?city=seoul&amp;date=2026-11-27&amp;weather=rainy&amp;min=3&amp;max=9"
+                   th:value="${link}"
+                   aria-label="만들어진 링크">
+            <button type="button" id="copy" class="button button--compact">복사</button>
+        </div>
+        <p id="copy-status" class="visually-hidden" role="status"></p>
+    </section>
+</main>
+
+<script th:if="${link}" src="../static/js/sender.js" th:src="@{/js/sender.js}"></script>
+</body>
+</html>
