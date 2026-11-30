@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내일 어때용? · 만료된 링크</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap">
+    <link rel="stylesheet" href="../static/css/site.css" th:href="@{/css/site.css}">
+    <link rel="stylesheet" href="../static/css/recipient.css" th:href="@{/css/recipient.css}">
+</head>
+<body>
+<header class="brand">
+    <a class="brand__name" href="/" th:href="@{/}">내일 어때용?</a>
+</header>
+
+<main class="card">
+    <!-- The sleepy cloudy brother: the weather in this link has already passed. -->
+    <section class="stage stage--cloudy">
+        <p class="bubble">이 날씨는 이미 지나갔어용</p>
+        <img class="stage__dragon" src="../static/images/dragons/cloudy.png"
+             th:src="@{/images/dragons/cloudy.png}"
+             alt="졸고 있는 흐림 용" width="387" height="601">
+    </section>
+
+    <section class="report">
+        <h1 class="report__title">만료된 링크예요</h1>
+        <p class="report__text">날씨 링크는 예보 날짜까지만 열려요. 보낸 사람에게 새 링크를 부탁해 보세요.</p>
+    </section>
+</main>
+
+<div class="actions">
+    <a class="button button--link" href="/" th:href="@{/}">새 링크 만들기</a>
+</div>
+</body>
+</html>

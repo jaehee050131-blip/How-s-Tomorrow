@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내일 어때용? · 날씨 도착</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap">
+    <link rel="stylesheet" href="../static/css/site.css" th:href="@{/css/site.css}">
+    <link rel="stylesheet" href="../static/css/recipient.css" th:href="@{/css/recipient.css}">
+</head>
+<body>
+<!-- Plain href/src/text next to the th: ones let Live Server preview this file; Spring uses the th: versions. -->
+<header class="brand">
+    <a class="brand__name" href="/" th:href="@{/}">내일 어때용?</a>
+</header>
+
+<main class="card">
+    <!-- The stage takes the color of the dragon brother who delivers the weather. -->
+    <section class="stage stage--rainy" th:class="${'stage stage--' + dragon}">
+        <p class="bubble" th:text="${line}">우산 꼭 챙겨용!</p>
+        <img class="stage__dragon" src="../static/images/dragons/rainy.png"
+             th:src="@{/images/dragons/{code}.png(code=${dragon})}"
+             th:alt="${weatherName + ' 날씨를 알려주는 용'}"
+             alt="비 날씨를 알려주는 용" width="387" height="601">
+    </section>
+
+    <section class="report">
+        <h1 class="report__city" th:text="${cityName}">서울</h1>
+        <p class="report__date" th:text="${dateText}">11월 27일 (금)</p>
+        <p class="report__weather" th:text="${weatherName}">비</p>
+
+        <dl class="temps">
+            <div class="temps__item temps__item--min">
+                <dt>최저</dt>
+                <dd th:text="${minTemp} + '°'">3°</dd>
+            </div>
+            <div class="temps__item temps__item--max">
+                <dt>최고</dt>
+                <dd th:text="${maxTemp} + '°'">9°</dd>
+            </div>
+        </dl>
+    </section>
+</main>
+
+<div class="actions">
+    <a class="button button--link" href="/" th:href="@{/}">나도 날씨 보내기</a>
+</div>
+</body>
+</html>
