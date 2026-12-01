@@ -97,3 +97,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and review guidelines.
 ## License
 
 This project uses the MIT License because it allows others to freely use, modify, and distribute the software while retaining the original copyright and license notice.
+
+## Credits
+- Dragon brother artwork: generated with ChatGPT image generation.
+- Font: Jua by Woowahan Brothers (SIL Open Font License).
