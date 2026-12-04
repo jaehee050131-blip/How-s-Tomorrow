@@ -2,28 +2,30 @@ package com.oss.project.web;
 
 import com.oss.project.link.WeatherLink;
 import com.oss.project.model.City;
-import com.oss.project.model.WeatherCondition;
 import com.oss.project.model.WeatherForecast;
+import com.oss.project.weather.WeatherForecastService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
-
 /**
- * The sender page (issue #19): the sender picks a city and gets a shareable link.
- *
- * The weather is still fake. Later, the real weather API (#18) replaces {@link #fakeForecast}.
+ * The sender page (issue #19): the sender picks a city and gets a shareable link
+ * with tomorrow's real weather from the weather API (#18).
  */
 @Controller
 public class SenderController {
 
-    // Forecast dates are always Korea time, whatever time zone the server uses.
-    private static final ZoneId KOREA = ZoneId.of("Asia/Seoul");
+    private static final String WEATHER_ERROR = "내일 날씨를 가져오지 못했어요. 잠시 후 다시 시도해 주세요.";
+
+    private final WeatherForecastService weatherService;
+
+    public SenderController(WeatherForecastService weatherService) {
+        this.weatherService = weatherService;
+    }
 
     @GetMapping("/")
     public String showForm(Model model) {
@@ -45,20 +47,21 @@ public class SenderController {
             return "sender";
         }
 
-        // TODO(#18): when the real API client exists, catch its failure here and show
-        // "내일 날씨를 가져오지 못했어요. 잠시 후 다시 시도해 주세요." through the same "error" slot.
-        WeatherForecast forecast = fakeForecast(selected);
+        WeatherForecast forecast;
+        try {
+            forecast = weatherService.fetchTomorrow(selected);
+        } catch (RestClientException | IllegalArgumentException e) {
+            // RestClientException: Open-Meteo did not answer.
+            // IllegalArgumentException: the answer could not be used (e.g. an unknown weather code).
+            model.addAttribute("error", WEATHER_ERROR);
+            return "sender";
+        }
+
         model.addAttribute("link", shareableLink(forecast));
         // The four weather codes are also the dragon image names (static/images/dragons/<code>.png),
         // so the sender can preview the brother who will deliver this link.
         model.addAttribute("dragon", forecast.condition().getCode());
         return "sender";
-    }
-
-    // TODO(#18): replace with the forecast from the weather API client.
-    private WeatherForecast fakeForecast(City city) {
-        LocalDate tomorrow = LocalDate.now(KOREA).plusDays(1);
-        return new WeatherForecast(tomorrow, city, WeatherCondition.RAINY, 3, 9);
     }
 
     // WeatherLink.create gives "/view?city=...". The sender needs the full address to share,
