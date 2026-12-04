@@ -148,4 +148,12 @@ class RecipientControllerTest {
                 .andExpect(content().string(containsString("오류가 발생했어요")))
                 .andExpect(content().string(containsString("/images/dragons/black.png")));
     }
+
+    @Test
+    void recipientPageCreditsOpenMeteo() throws Exception {
+        mockMvc.perform(get(URI.create(link("seoul", tomorrow(), "sunny", "3", "9"))))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Weather data by Open-Meteo.com")))
+                .andExpect(content().string(containsString("https://open-meteo.com/")));
+    }
 }
