@@ -39,9 +39,12 @@ so you can show you care without the pressure.
 ## Tech Stack
 
 - Java 21
-- Spring Boot
+- Spring Boot (web application)
+- Thymeleaf (server-side pages)
+- Open-Meteo API (weather forecasts, no API key needed)
 - Gradle
-- GitHub Actions
+- JUnit 5 and Mockito (tests)
+- GitHub Actions (CI)
 
 ## Setup
 
@@ -82,13 +85,36 @@ Linux/macOS:
 ./gradlew test
 ```
 
+The tests do not use the internet: the weather API is replaced with test data,
+so they also pass offline and in CI.
+
+One test calls the real Open-Meteo API. It runs only when `LIVE_WEATHER_TEST` is `true`.
+Add `--rerun`, because Gradle skips tests that already passed when only an environment variable changes.
+
+Windows (PowerShell):
+
+```powershell
+$env:LIVE_WEATHER_TEST = "true"
+.\gradlew.bat test --rerun
+Remove-Item Env:LIVE_WEATHER_TEST
+```
+
+Linux/macOS:
+
+```bash
+LIVE_WEATHER_TEST=true ./gradlew test --rerun
+```
+
 ## Current Limitations
 
-- The project is currently in its initial development stage.
-- Weather API integration, link generation, and the dragon character page are not yet implemented.
+- Weather comes from the free Open-Meteo API, which has no service guarantee,
+  so creating a link can fail when the API does not answer.
+- A link keeps the forecast from the moment it was created. If the forecast changes later, the link does not update.
+- Only tomorrow's forecast is supported.
 - The MVP supports only Seoul and the metropolitan cities in South Korea.
 - Personalized messages are not supported in the MVP.
 - Weather data is stored in the link itself, so someone could edit the link by hand to show incorrect weather.
+- The app currently runs locally. Online deployment is planned.
 
 ## Contributing
 
@@ -99,5 +125,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and review guidelines.
 This project uses the MIT License because it allows others to freely use, modify, and distribute the software while retaining the original copyright and license notice.
 
 ## Credits
+
+- Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  We round temperatures to whole degrees and map weather codes to the four dragon brothers.
 - Dragon brother artwork: generated with ChatGPT image generation.
 - Font: Jua by Woowahan Brothers (SIL Open Font License).
