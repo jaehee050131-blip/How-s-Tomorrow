@@ -280,3 +280,41 @@ body {
     .result__dragon { animation: none; }
     .button:active { transform: none; }
 }
+
+/* ---------- the sender's message box (#34) ---------- */
+
+.form__label--message { margin-top: 1.25rem; }
+
+.form__optional {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.form__input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.875rem;
+    border: 2px solid var(--line);
+    border-radius: 1rem;
+    background: var(--paper);
+    color: var(--cocoa);
+    font: inherit;
+}
+
+.form__input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.form__count {
+    margin: 0.25rem 0.25rem 0;
+    text-align: right;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.form__count--full {
+    color: var(--error);
+    font-weight: 600;
+}
