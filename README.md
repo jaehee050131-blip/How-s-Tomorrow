@@ -22,10 +22,7 @@ so you can show you care without the pressure.
 - Show the date, city, weather, and temperature when the recipient opens the link.
 - Show one of four dragon brothers based on the weather (sunny, cloudy, rainy, snowy).
 - Show an "expired link" page after the forecast date has passed.
-
-### Planned After the MVP
-
-- Write a personalized message to include in the link.
+- Add an optional short message (up to 40 characters) that the dragon brother delivers together with the weather.
 
 ## Example Usage
 
@@ -112,7 +109,7 @@ LIVE_WEATHER_TEST=true ./gradlew test --rerun
 - A link keeps the forecast from the moment it was created. If the forecast changes later, the link does not update.
 - Only tomorrow's forecast is supported.
 - The MVP supports only Seoul and the metropolitan cities in South Korea.
-- Personalized messages are not supported in the MVP.
+- A personalized message is up to 40 characters, plain text only, and is stored in the link itself. It cannot be saved separately or edited after the link is created, and it is not filtered, so anyone with the link can read it or change it by hand.
 - Weather data is stored in the link itself, so someone could edit the link by hand to show incorrect weather.
 - The app currently runs locally. Online deployment is planned.
 
