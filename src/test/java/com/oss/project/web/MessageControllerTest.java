@@ -117,7 +117,7 @@ private static String recipientLink(String message) {
 
 @Test
     void recipientPageShowsTheMessage() throws Exception {
-      mockMvc.perform(get(URI.create(recipientLink("&msg=%EC%9A%B0%EC%82%B0+%EC%B1%99%EA%B2%A8"))))
+      mockMvc.perform(get(URI.create(recipientLink("&msg=%EC%9A%B0%EC%82%B0%20%EC%B1%99%EA%B2%A8"))))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString(NOTE_LABEL)))
         .andExpect(content().string(containsString("우산 챙겨")));
@@ -141,7 +141,7 @@ private static String recipientLink(String message) {
 
     Matcher matcher = Pattern.compile("value=\"([^\"]*/view\\?[^\"]*)\"").matcher(senderHtml);
       assertTrue(matcher.find(), "the sender page should show a link");
-      String madeLink = matcher.group(1).replace("&amp;", "&");
+      String madeLink = matcher.group(1).replace("&amp;", "&").replace("+", "%20"); // MockMvc keeps +, browsers read it as a space
 
     mockMvc.perform(get(URI.create(madeLink)))
       .andExpect(status().isOk())
