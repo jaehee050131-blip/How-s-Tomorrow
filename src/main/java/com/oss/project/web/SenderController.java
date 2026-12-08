@@ -34,9 +34,12 @@ public class SenderController {
     }
 
     @PostMapping("/")
-    public String createLink(@RequestParam(required = false) String city, Model model) {
+    public String createLink(@RequestParam(required = false) String city,
+                             @RequestParam(required = false) String message,
+                             Model model) {
         model.addAttribute("cities", City.values());
         model.addAttribute("selectedCity", city);
+        model.addAttribute("message", message); // keeps the text in the box after an error
 
         City selected;
         try {
@@ -44,6 +47,12 @@ public class SenderController {
             selected = City.fromCode(city);
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", "도시를 먼저 골라 주세요.");
+            return "sender";
+        }
+
+        String note = WeatherLink.normalizeMessage(message);
+        if (WeatherLink.isTooLong(note)) {
+            model.addAttribute("error", "메시지는 " + WeatherLink.MAX_MESSAGE_LENGTH + "자까지 쓸 수 있어요.");
             return "sender";
         }
 
@@ -57,7 +66,7 @@ public class SenderController {
             return "sender";
         }
 
-        model.addAttribute("link", shareableLink(forecast));
+        model.addAttribute("link", shareableLink(forecast, note));
         // The four weather codes are also the dragon image names (static/images/dragons/<code>.png),
         // so the sender can preview the brother who will deliver this link.
         model.addAttribute("dragon", forecast.condition().getCode());
@@ -66,8 +75,8 @@ public class SenderController {
 
     // WeatherLink.create gives "/view?city=...". The sender needs the full address to share,
     // and the same code gives localhost:8080 now and the real address after deployment.
-    private String shareableLink(WeatherForecast forecast) {
+    private String shareableLink(WeatherForecast forecast, String message) {
         return ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString()
-                + WeatherLink.create(forecast);
+                + WeatherLink.create(forecast, message);
     }
 }

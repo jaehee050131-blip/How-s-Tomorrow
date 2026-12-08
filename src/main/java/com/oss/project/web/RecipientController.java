@@ -54,6 +54,8 @@ public class RecipientController {
         // The weather code is also the dragon image name: static/images/dragons/<code>.png
         model.addAttribute("dragon", condition.getCode());
         model.addAttribute("line", dragonLine(condition));
+        // The sender's optional message. Empty when the link has none.
+        model.addAttribute("message", WeatherLink.readMessage(linkValues));
         return "view";
     }
 

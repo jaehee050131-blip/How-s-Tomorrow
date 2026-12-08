@@ -46,6 +46,11 @@
             <option value="ulsan" th:remove="all">울산</option>
         </select>
 
+        <label for="message" class="form__label form__label--message">한마디 남길까용? <span class="form__optional">(선택, 40자까지)</span></label>
+        <input id="message" name="message" type="text" class="form__input" maxlength="40" autocomplete="off"
+            placeholder="예) 우산 꼭 챙겨!" th:value="${message}" value="">
+        <p id="message-count" class="form__count">0 / 40</p>
+
         <p th:if="${error}" th:text="${error}" class="form__error" role="alert">도시를 먼저 골라 주세요.</p>
 
         <button type="submit" class="button">링크 만들기</button>
@@ -73,5 +78,6 @@
 </main>
 
 <script th:if="${link}" src="../static/js/sender.js" th:src="@{/js/sender.js}"></script>
+<script src="../static/js/message-counter.js" th:src="@{/js/message-counter.js}" defer></script>
 </body>
 </html>
