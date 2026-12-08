@@ -26,6 +26,12 @@
              alt="비 날씨를 알려주는 용" width="387" height="601">
     </section>
 
+    <!-- The sender's note (#34). th:text escapes it, so it is always shown as plain text. -->
+    <section class="note note--rainy" th:if="${message != null and !message.isBlank()}" th:class="${'note note--' + dragon}" aria-label="보낸 사람의 한마디">
+        <p class="note__label">보낸 사람의 한마디</p>
+        <p class="note__text" th:text="${message}">내일 우산 꼭 챙겨!</p>
+    </section>
+
     <section class="report">
         <h1 class="report__city" th:text="${cityName}">서울</h1>
         <p class="report__date" th:text="${dateText}">11월 27일 (금)</p>
