@@ -8,9 +8,9 @@ Open a GitHub issue. For a bug, describe what happened, what you expected, the s
 
 ## Setting up the project
 
-1. Install a JDK (version listed in the README). Gradle is included through the `gradlew` wrapper, so you do not need to install it.
-2. Clone the repository and run `./gradlew build` (on Windows: `gradlew.bat build`).
-3. Set your weather API key as an environment variable (name to be added) if you want to call the real API. Tests do not need it.
+1. Install JDK 21 (see the README). Gradle is included through the `gradlew` wrapper, so you do not need to install it.
+2. Clone the repository and run `./gradlew build` (on Windows PowerShell: `.\gradlew.bat build`).
+3. No API key is needed: the weather comes from the free Open-Meteo API. To run the test that calls the real API, see the Test section of the README.
 
 ## How we plan work
 
@@ -32,7 +32,13 @@ Keep issues small enough for one person to finish and for another to understand.
 3. Create a branch from `main`: `feature/<issue-number>-short-name` (or `fix/`, `docs/`) and implement the change. Verify it locally.
 4. Open a pull request linked to the issue (`Closes #<issue-number>`). Explain the change and give verification evidence.
 5. Another student reviews the changes and checks. Discuss concerns and resolve them before merging.
-6. Merge the reviewed change, then update the issue and the board.
+6. Before merging, check where the PR goes: the PR page must say **"wants to merge ... into `main`"**.
+   If a PR was opened on top of another feature branch, do not merge it there.
+   Wait until that branch is merged into `main`, change the PR base to `main` (Edit, next to the title), and then merge.
+7. Merge the reviewed change, then update the issue and the board.
+
+> Why step 6 exists: PR #23 and PR #28 were merged into feature branches instead of `main`,
+> so their code did not reach `main` until we noticed and fixed it (#22, #33).
 
 Nobody pushes directly to `main`. The initial repository setup may come before the first pull request. Keep pull requests small.
 
@@ -42,13 +48,18 @@ Nobody pushes directly to `main`. The initial repository setup may come before t
 ./gradlew test
 ```
 
-- Tests must not call the real weather API. Use the sample JSON in `src/test/resources/`.
-- Weather-to-dragon rules (sunny, cloudy, rain, snow) need boundary-value tests.
+On Windows PowerShell: `.\gradlew.bat test`
+
+- Tests must not call the real weather API. Replace the weather service with a mock (`@MockitoBean`), or fake the API's answers with `MockRestServiceServer`. The only exception is the live API test, which runs when `LIVE_WEATHER_TEST=true` (see the README).
+- Rules with a cutoff, such as weather codes, temperatures, or the expiry time, need boundary-value tests.
 - GitHub Actions runs the same checks on every pull request, and CI must pass before merging.
 
 ## Requesting and giving review
 
-- Ask for review by assigning a teammate other than the author. At least one must approve.
+- We review in turn: Juntae's PRs are reviewed by Junbeom, Junbeom's by Jaehee, and Jaehee's by Juntae.
+  If the reviewer cannot review within 2 days, another teammate may review instead.
+- When a PR changes a teammate's files, ask that teammate to review it.
+- At least one teammate other than the author must approve.
 - Reviewers check: does it match the issue, is it tested, is it readable, and does the author understand it?
 - Be kind and specific. Resolve each comment by changing the code or replying with a reason.
 
