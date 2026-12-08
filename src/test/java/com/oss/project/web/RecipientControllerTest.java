@@ -1,4 +1,8 @@
 package com.oss.project.web;
+import com.oss.project.model.City;
+import com.oss.project.model.WeatherCondition;
+import com.oss.project.model.WeatherForecast;
+import com.oss.project.weather.WeatherForecastService;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -6,6 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.net.URI;
@@ -15,7 +20,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static org.hamcrest.Matchers.containsString;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -30,6 +37,10 @@ class RecipientControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    // The trip test makes a link on the sender page. Without this mock it would call the real Open-Meteo API.
+    @MockitoBean
+    private WeatherForecastService weatherService;
 
     private static String today() {
         return LocalDate.now(KOREA).toString();
@@ -117,7 +128,9 @@ class RecipientControllerTest {
 
     @Test
     void linkMadeOnTheSenderPageOpensOnTheRecipientPage() throws Exception {
-        String senderHtml = mockMvc.perform(post("/").param("city", "daegu"))
+        when(weatherService.fetchTomorrow(City.DAEGU)).thenReturn(new WeatherForecast(
+                LocalDate.now(KOREA).plusDays(1), City.DAEGU, WeatherCondition.CLOUDY, 1, 8));        
+String senderHtml = mockMvc.perform(post("/").param("city", "daegu"))
                 .andReturn().getResponse().getContentAsString();
 
         Matcher matcher = Pattern.compile("value=\"([^\"]*/view\\?[^\"]*)\"").matcher(senderHtml);
