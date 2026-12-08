@@ -1,5 +1,6 @@
 package com.oss.project.web;
 
+import com.oss.project.link.LinkExpiry;
 import com.oss.project.link.WeatherLink;
 import com.oss.project.model.WeatherCondition;
 import com.oss.project.model.WeatherForecast;
@@ -8,8 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
+import java.time.Clock;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Map;
@@ -22,8 +22,13 @@ import java.util.Map;
 @Controller
 public class RecipientController {
 
-    private static final ZoneId KOREA = ZoneId.of("Asia/Seoul");
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("M월 d일 (E)", Locale.KOREAN);
+
+    private final Clock clock;
+
+    public RecipientController(Clock clock) {
+        this.clock = clock;
+    }
 
     @GetMapping("/view")
     public String view(@RequestParam Map<String, String> linkValues, Model model) {
@@ -35,7 +40,8 @@ public class RecipientController {
             return "invalid";
         }
 
-        if (isExpired(forecast)) {
+        // A link works until the end of its forecast date in Korea time (#16).
+        if (LinkExpiry.isExpired(forecast.date(), clock)) {
             return "expired";
         }
 
@@ -62,12 +68,6 @@ public class RecipientController {
     @GetMapping("/invalid")
     public String invalid() {
         return "invalid";
-    }
-
-    // A link works until the end of its forecast date in Korea time.
-    // TODO(#16): move this into the expiry check once that issue is done.
-    private static boolean isExpired(WeatherForecast forecast) {
-        return LocalDate.now(KOREA).isAfter(forecast.date());
     }
 
     // A switch over the enum: adding a fifth weather condition will not compile until it has a name.
